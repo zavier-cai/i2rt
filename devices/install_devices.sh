@@ -1,5 +1,7 @@
 #!/bin/sh
 
+## 该脚本安装一条 udev 规则，该规则将自动启动所有名称以 can* 开头的 CAN 设备
+
 USER_ID="$(id -u)"
 USER=$(logname)
 

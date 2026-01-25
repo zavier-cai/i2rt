@@ -18,10 +18,11 @@ class RawCanInterface:
         self.name = name
 
     def close(self) -> None:
-        """Shut down the CAN bus."""
+        """Shut down the CAN bus. (关闭 CAN 总线)"""
         self.bus.shutdown()
 
     def _send_message_get_response(self, id: int, data: List[int], max_retry: int = 20) -> can.Message:
+        """Send a message and get a response. (发送消息并获取响应)"""
         self.try_receive_message(id)
         message = can.Message(arbitration_id=id, data=data, is_extended_id=False)
         for _ in range(max_retry):
@@ -43,7 +44,7 @@ class RawCanInterface:
         )
 
     def try_receive_message(self, motor_id: Optional[int] = None, timeout: float = 0.009) -> can.Message:
-        """Try to receive a message from the CAN bus.
+        """Try to receive a message from the CAN bus. (尝试从 CAN 总线接收消息)
 
         Args:
             timeout (float): The time to wait for a message (in seconds).
@@ -57,7 +58,7 @@ class RawCanInterface:
             return None
 
     def _receive_message(self, motor_id: Optional[int] = None, timeout: float = 0.009) -> can.Message:
-        """Receive a message from the CAN bus.
+        """Receive a message from the CAN bus. (从 CAN 总线接收消息)
 
         Args:
             timeout (float): The time to wait for a message (in seconds).
@@ -79,17 +80,17 @@ class RawCanInterface:
 
 
 def bytes_to_uint32(data: bytearray) -> int:
-    """Convert the last 4 bytes (data[4:8]) in a bytearray to uint32 (little-endian)."""
+    """Convert the last 4 bytes (data[4:8]) in a bytearray to uint32 (little-endian). (将字节数组的最后4字节转换为 uint32)"""
     return struct.unpack("<I", data[4:8])[0]
 
 
 def bytes_to_float32(data: bytearray) -> float:
-    """Convert the last 4 bytes (data[4:8]) in a bytearray to float32 (little-endian)."""
+    """Convert the last 4 bytes (data[4:8]) in a bytearray to float32 (little-endian). (将字节数组的最后4字节转换为 float32)"""
     return struct.unpack("<f", data[4:8])[0]
 
 
 def uint32_to_bytes(value: int) -> bytearray:
-    """Convert a uint32 value to a 4-byte bytearray (little-endian).
+    """Convert a uint32 value to a 4-byte bytearray (little-endian). (将 uint32 值转换为 4 字节的字节数组)
 
     Args:
         value (int): A uint32 value to be converted to bytes.
@@ -101,7 +102,7 @@ def uint32_to_bytes(value: int) -> bytearray:
 
 
 def float32_to_bytes(value: float) -> bytearray:
-    """Convert a float32 value to a 4-byte bytearray (little-endian).
+    """Convert a float32 value to a 4-byte bytearray (little-endian). (将 float32 值转换为 4 字节的字节数组)
 
     Args:
         value (float): A float32 value to be converted to bytes.
@@ -112,6 +113,7 @@ def float32_to_bytes(value: float) -> bytearray:
     return bytearray(struct.pack("<f", value))
 
 
+# (寄存器地址映射表)
 register_addr_map = {
     "KT_value": (1, bytes_to_float32),
     "OT_value": (2, bytes_to_float32),
@@ -125,11 +127,12 @@ register_addr_map = {
     "gear_eff": (30, bytes_to_float32),
 }
 
+# (寄存器信息映射表)
 register_info_map = {"control_mode": {1: "MIT", 2: "pos_speed", 3: "speed", 4: "torque_pos"}}
 
 
 def get_special_message_response(can_interface: RawCanInterface, motor_id: int, reg_name: str) -> Any:
-    """Get the current value of a register from a motor.
+    """Get the current value of a register from a motor. (获取电机特定寄存器的当前值)
 
     Args:
         can_interface (RawCanInterface): The CAN interface to use.
@@ -153,7 +156,7 @@ def get_special_message_response(can_interface: RawCanInterface, motor_id: int, 
 
 
 def write_special_message(can_interface: RawCanInterface, motor_id: int, reg_name: str, data: Any) -> Any:
-    """Write a value to a register of a motor.
+    """Write a value to a register of a motor. (向电机特定寄存器写入值)
 
     Args:
         can_interface (RawCanInterface): The CAN interface to use.
@@ -182,7 +185,7 @@ def write_special_message(can_interface: RawCanInterface, motor_id: int, reg_nam
 
 
 def save_to_memory(can_interface: RawCanInterface, motor_id: int, reg_name: str) -> can.Message:
-    """Save the current value of a register to the motor's memory.
+    """Save the current value of a register to the motor's memory. (保存当前寄存器值到电机存储)
 
     Args:
         can_interface (RawCanInterface): The CAN interface to use.

@@ -15,12 +15,14 @@ args.add_argument("--channel", type=str, default="can0")
 args = args.parse_args()
 
 
+# 初使用工厂函数初始化机器人实例
 robot = get_yam_robot(
     channel=args.channel,
     gripper_type=GripperType.YAM_TEACHING_HANDLE,
-)
+) # yam handle示教器
 motor_chain = robot.motor_chain
 
+# 数据采集
 while True:
     obs = robot.get_observations()
     encoder_obs = motor_chain.get_same_bus_device_states()
