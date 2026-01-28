@@ -19,6 +19,7 @@ log_level = os.getenv("LOGLEVEL", "ERROR").upper()
 logging.basicConfig(level=log_level)
 
 
+# 参数可以调整
 CONTROL_FREQ = 250  # 控制频率
 CONTROL_PERIOD = 1.0 / CONTROL_FREQ  # 控制周期 4ms
 
@@ -166,7 +167,7 @@ class DMSingleMotorCanInterface(CanInterface):
 
     def __init__(
         self,
-        control_mode: str = ControlMode.MIT,
+        control_mode: str = ControlMode.MIT, # mit模式
         channel: str = "PCAN_USBBUS1",
         bustype: str = "socketcan",
         bitrate: int = 1000000,
@@ -467,7 +468,7 @@ class DMChainCanInterface(MotorChain):
         start_thread: bool = True,
         motor_chain_name: str = "default_motor_chain",
         receive_mode: ReceiveMode = ReceiveMode.p16,
-        control_mode: ControlMode = ControlMode.MIT,
+        control_mode: ControlMode = ControlMode.MIT, # mit模式
         get_same_bus_device_driver: Optional[Callable] = None,
         use_buffered_reader: bool = False,
     ):
@@ -653,6 +654,7 @@ class DMChainCanInterface(MotorChain):
             time.sleep(0.1)
             logging.info("waiting for the first state")
 
+    # 250hz控制循环
     def _set_torques_and_update_state(self) -> None:
         """
         控制循环主函数，以固定频率更新电机力矩和状态，如果控制周期超过阈值，会定期报告统计信息

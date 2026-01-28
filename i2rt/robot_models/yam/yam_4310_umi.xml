@@ -1,0 +1,76 @@
+<mujoco model="dk1_umi_converted_linear_style">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <asset>
+    <mesh name="base_link_collision" file="base_link_collision.STL"/>
+    <mesh name="link1_collision" file="link1_collision.STL"/>
+    <mesh name="link2_collision" file="link2_collision.STL"/>
+    <mesh name="link3_collision" file="link3_collision.STL"/>
+    <mesh name="link4_collision" file="link4_collision.STL"/>
+    <mesh name="link5_collision" file="link5_collision.STL"/>
+    <mesh name="link6_truncated" file="link6_truncated.STL"/>
+    <mesh name="collider" file="collider.obj"/>
+  </asset>
+
+  <contact>
+    <exclude body1="link3" body2="link4"/>
+    <exclude body1="link4" body2="link5"/>
+    <exclude body1="link5" body2="link6"/>
+  </contact>
+
+  <actuator>
+    <motor name="joint1_motor" joint="joint1" gear="1" ctrllimited="true" ctrlrange="-30 30"/>
+    <motor name="joint2_motor" joint="joint2" gear="1" ctrllimited="true" ctrlrange="-40 40"/>
+    <motor name="joint3_motor" joint="joint3" gear="1" ctrllimited="true" ctrlrange="-30 30"/>
+    <motor name="joint4_motor" joint="joint4" gear="1" ctrllimited="true" ctrlrange="-15 15"/>
+    <motor name="joint5_motor" joint="joint5" gear="1" ctrllimited="true" ctrlrange="-10 10"/>
+    <motor name="joint6_motor" joint="joint6" gear="1" ctrllimited="true" ctrlrange="-10 10"/>
+  </actuator>
+
+  <worldbody>
+    <geom type="mesh" rgba="1 0.6 0 1" mesh="base_link_collision" contype="0" conaffinity="1"/>
+    
+    <body name="link1" pos="0 0 0.0795">
+      <inertial pos="0.00454425 -0.00000799 0.01512301" mass="0.0789" fullinertia="9.933e-05 3.301e-05 9.451e-05 0 -8.85e-06 0"/>
+      <joint name="joint1" pos="0 0 0" axis="0 0 1" range="-2.61799 3.12414" actuatorfrcrange="-30 30"/>
+      <geom type="mesh" rgba="1 0.6 0 1" mesh="link1_collision" contype="0" conaffinity="1"/>
+      
+      <body name="link2" pos="0.02 0 0.0385">
+        <inertial pos="-0.12933999 -0.00275218 0.00018953" mass="1.0796" fullinertia="0.00056515 0.0159168 0.0160297 -0.00004508 -0.00001666 -0.00000161"/>
+        <joint name="joint2" pos="0 0 0" axis="0 1 0" range="0 3.64774" actuatorfrcrange="-40 40"/>
+        <geom type="mesh" rgba="1 0.6 0 1" mesh="link2_collision" contype="0" conaffinity="1"/>
+        
+        <body name="link3" pos="-0.264 0 0">
+          <inertial pos="0.18044725 -0.00222890 0.05463557" mass="0.5829" fullinertia="0.00043918 0.00458974 0.00455286 0.00015286 -0.00053312 0.00002382"/>
+          <joint name="joint3" pos="0 0 0" axis="0 -1 0" range="0 3.12414" actuatorfrcrange="-30 30"/>
+          <geom type="mesh" rgba="1 0.6 0 1" mesh="link3_collision" contype="0" conaffinity="1"/>
+          
+          <body name="link4" pos="0.244 0 0.06">
+            <inertial pos="0.05422573 0.00071193 0.05601357" mass="0.3896" fullinertia="0.00032471 0.00039715 0.00033215 0.00001354 -0.00013706 0.00001335"/>
+            <joint name="joint4" pos="0 0 0" axis="0 -1 0" range="-1.5708 1.5708" actuatorfrcrange="-15 15"/>
+            <geom type="mesh" rgba="1 0.6 0 1" mesh="link4_collision"/>
+            
+            <body name="link5" pos="0.062 0 0.0425">
+              <inertial pos="0.00602934 0.00006566 -0.04050837" mass="0.3686" fullinertia="0.00017444 0.00018226 0.00014793 4.2e-07 5.9e-06 1.3e-07"/>
+              <joint name="joint5" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+              <geom type="mesh" rgba="1 0.6 0 1" mesh="link5_collision"/>
+              
+              <body name="link6" pos="0.032 0 -0.0425">
+                <inertial pos="0.05187944 -0.00472852 0.02077279" mass="0.881" fullinertia="0.00165682 0.00258716 0.00197193 -0.00013457 0.00056294 0.00023277"/>
+                <joint name="joint6" pos="0 0 0" axis="1 0 0" range="-2.0944 2.0944" actuatorfrcrange="-10 10"/>
+                
+                <geom type="mesh" rgba="1 0.6 0 1" mesh="link6_truncated"/>
+                <geom type="box"  rgba="1 0.6 0 1" pos="0.022 -0.02 0.08" size="0.017 0.0355 0.0275"/>
+                <geom type="mesh" rgba="1 0.6 0 1" pos="0.072 -0.002 0" quat="0.7071 0 0.7071 0" mesh="collider"/>
+                <geom type="mesh" rgba="1 0.6 0 1" pos="0.072 0.002 0" quat="0 0.7071 0 0.7071" mesh="collider"/>
+                
+                <site name="tcp_site" pos="0.22 0 0" quat="0.5 -0.5 0.5 -0.5" size="0.005" rgba="1 0 0 1"/>
+                <site name="grasp_site" pos="0.22 0 0" size="0.005" rgba="0 1 0 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

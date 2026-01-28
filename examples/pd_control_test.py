@@ -7,13 +7,13 @@ import time
 robot = get_yam_robot(channel="can0", zero_gravity_mode=True)
 
 joint_pos = robot.get_joint_pos()
-target_pos = np.array([0, 0, 0, 0, 0, 0, 0.2])
+target_pos = np.array([0, 0, 0, 0, 0, 0, 0.5])
 
 robot.move_joints(target_pos)
-time.sleep(8)
+time.sleep(2)
 
-current_pos = robot.get_joint_pos()
-print(f"Current position: {current_pos}")
+current_observations = robot.get_observations()
+print(f"Current observations: {current_observations}")
 
 robot.close()
 

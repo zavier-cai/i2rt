@@ -16,13 +16,11 @@ from i2rt.robots.motor_chain_robot import GripperType
 3. save/load轨迹到文件
 
 python record_replay_trajectory.py --channel can0 --gripper linear_4310
-    
-键盘控制：
-    r - 开始/停止录制
-    p - 开始回放
-    s - 保存轨迹到文件
-    l - 从文件加载轨迹
-    q - 退出程序
+
+--channel can0          # CAN bus channel
+--gripper linear_4310   # Yam gripper type so the gravity compensation can load the correct model
+--output file.npy       # Output filename
+--load file.npy         # Load trajectory at startup
 """
 
 def safe_addstr(stdscr, y, x, text):
@@ -126,8 +124,7 @@ def main(stdscr):
                 # 退出前回到零位
                 safe_addstr(stdscr, len(instructions)+2, 0, "Returning to zero position...    ")
                 stdscr.refresh()
-                zero_pos = np.zeros(robot.get_joint_pos().shape)  # 创建零位置数组
-                robot.move_joints(zero_pos, time_interval_s=2.0)  # 平滑移动到零位，耗时2秒
+                robot.move_joints(np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02]))
                 robot.close()   
                 break
             elif key == ord('r'):  # 按 'r' 开始/停止录制
