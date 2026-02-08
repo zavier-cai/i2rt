@@ -1,4 +1,4 @@
-<mujoco model="dk1_yam_style_stable">
+<mujoco model="yam">
   <compiler angle="radian" meshdir="assets"/>
 
   <asset>
@@ -35,22 +35,22 @@
       <geom type="mesh" rgba="1 0.6 0 1" mesh="link1_collision" contype="0" conaffinity="1"/>
       
       <body name="link2" pos="0.02 0 0.0385">
-        <inertial pos="-0.12934 -0.002752 0.00019" mass="1.0796" fullinertia="0.00056515 0.0159168 0.0160297 -0.00004508 -0.00001666 -0.00000161"/>
-        <joint name="joint2" pos="0 0 0" axis="0 1 0" range="0 3.648" actuatorfrcrange="-40 40"/>
+        <inertial pos="-0.12934 -0.002752 0.00019" mass="1.0928" fullinertia="0.00057745 0.016138 0.0162584 -0.00005513 -0.00001617 -0.00000237"/>
+        <joint name="joint2" pos="0 0 0" axis="0 1 0" range="0 3.64774" actuatorfrcrange="-40 40"/>
         <geom type="mesh" rgba="1 0.6 0 1" mesh="link2_collision" contype="0" conaffinity="1"/>
         
         <body name="link3" pos="-0.264 0 0">
-          <inertial pos="0.18045 -0.00223 0.05464" mass="0.5829" fullinertia="0.00043918 0.00458974 0.00455286 0.00015286 -0.00053312 0.00002382"/>
-          <joint name="joint3" pos="0 0 0" axis="0 -1 0" range="0 3.124" actuatorfrcrange="-30 30"/>
+          <inertial pos="0.18044725 -0.00222890 0.05463557" mass="0.596" fullinertia="0.00049431 0.00504816 0.00498578 0.00017617 -0.00066054 0.00002802"/>
+          <joint name="joint3" pos="0 0 0" axis="0 -1 0" range="0 3.12414" actuatorfrcrange="-30 30"/>
           <geom type="mesh" rgba="1 0.6 0 1" mesh="link3_collision" contype="0" conaffinity="1"/>
           
           <body name="link4" pos="0.244 0 0.06">
-            <inertial pos="0.05423 0.00071 0.05601" mass="0.3896" fullinertia="0.00032471 0.00039715 0.00033215 0.00001354 -0.00013706 0.00001335"/>
-            <joint name="joint4" pos="0 0 0" axis="0 -1 0" range="-1.571 1.571" actuatorfrcrange="-15 15"/>
+            <inertial pos="0.05422573 0.00071193 0.05601357" mass="0.4041" fullinertia="0.00037755 0.00047819 0.00038843 0.00001209 -0.00017761 0.0000114"/>
+            <joint name="joint4" pos="0 0 0" axis="0 -1 0" range="-1.5708 1.5708" actuatorfrcrange="-15 15"/>
             <geom type="mesh" rgba="1 0.6 0 1" mesh="link4_collision"/>
             
             <body name="link5" pos="0.062 0 0.0425">
-              <inertial pos="0.00603 0.00007 -0.04051" mass="0.3686" fullinertia="0.00017444 0.00018226 0.00014793 4.2e-07 5.9e-06 1.3e-07"/>
+              <inertial pos="0.00602934 0.00006566 -0.04050837" mass="0.375" fullinertia="0.00018607 0.00019293 0.00014974 0.00000067 0.00000807 0.00000017"/>
               <joint name="joint5" pos="0 0 0" axis="0 0 -1" range="-1.571 1.571" actuatorfrcrange="-10 10"/>
               <geom type="mesh" rgba="1 0.6 0 1" mesh="link5_collision"/>
               

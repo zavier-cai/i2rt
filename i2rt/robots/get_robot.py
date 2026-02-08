@@ -50,8 +50,8 @@ def get_yam_robot(
 
     motor_directions = [1, 1, 1, 1, 1, 1]
     # 调节kp kd
-    kp = np.array([100, 100, 100, 40, 25, 25]) 
-    kd = np.array([3.0, 3.0, 3.0, 1.5, 1.0, 1.0])
+    kp = np.array([80, 70, 70, 70, 30, 30]) 
+    kd = np.array([2.0, 2.0, 2.0, 2.0, 1.0, 1.0])
 
     if with_gripper:
         motor_type = gripper_type.get_motor_type()
